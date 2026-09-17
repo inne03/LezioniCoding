@@ -1,47 +1,41 @@
 
-/*
-Chiede all'utente quanti voti vuole inserire (un numero).
-Crea un array di quella dimensione.
-Chiede, uno per uno, ogni voto e lo salva nell'array.
-Alla fine calcola e stampa:
-la media dei voti
-il voto più alto
-il voto più basso
-quanti voti sono sufficienti (>= 6) */
+/*Crea una matrice 3x3 con numeri a tua scelta.
+Stampala per bene, usando i cicli annidati (formattata come una griglia, come nell'esempio sopra).
+Calcola e stampa la somma di tutti gli elementi della matrice (serve una variabile somma = 0 fuori
+dai cicli, aggiornata dentro il ciclo interno).
+ */
 
 
 public class Main {
     public static void main(String[] args) {
-        Biblioteca biblioteca = new Biblioteca();
+        int[][] matrice = {
+                {1, 2, 3},
+                {2, 4, 6},
+                {0, 1, 2}
+        };
+        int somma = 0;
+        for (int i = 0; i < matrice.length; i++) {
+            for (int j = 0; j < matrice[i].length; j++) {
+                System.out.print(matrice[i][j] + " ");
+                somma += matrice[i][j];
+            }
+            System.out.println();
+        }
+        System.out.println(somma);
+// matrice trasporta
 
-        Libro book1 = new Libro("La Divina Commedia", " Dante Alighieri ");
-        Libro book2 = new Libro("I Promessi Sposi", "Manzoni");
-        Libro book3 = new Libro("I Canti", " Giacomo Leopardi ");
-
-        biblioteca.aggiungiLibro(book1);
-        biblioteca.aggiungiLibro(book2);
-        biblioteca.aggiungiLibro(book3);
-
-        System.out.println("--Elenco libri in biblioteca");
-        biblioteca.mostraLibri();
-
-        System.out.println();
-
-        biblioteca.prestaLibro("La Divina Commedia");
-        biblioteca.mostraLibri();
-
-        System.out.println();
-
-        biblioteca.restituisciLibro("I canti");
-        biblioteca.mostraLibri();
-
-        System.out.println();
-
-        biblioteca.restituisciLibro("La Divina Commedia");
-        biblioteca.mostraLibri();
-
-
-
+        int[][] mTrasporta = new int[3][3];
+        int tSomma =0;
+        for (int i = 0; i < matrice.length; i++) {
+            for (int j = 0; j < matrice[i].length; j++) {
+                mTrasporta[i][j] = matrice[j][i];
+                System.out.print(mTrasporta[i][j] + " ");
+                tSomma += mTrasporta[i][j];
+            }
+            System.out.println();
+        }
+        System.out.println(tSomma);
     }
 }
+
 
